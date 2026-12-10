@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164252-F7B4-stephan-oeis-a104863-floor-square-root-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a$ be the sequence of nonnegative integers indexed by positive integers and defined by the following recurrence.\n\n$$a(1)=10,\\qquad a(2)=30,\\qquad a(n)=\\left\\lfloor\\sqrt{a(n-1)^2+a(n-2)^2}\\right\\rfloor\\quad(n\\ge 3).$$\n\nDoes the following identity hold for every integer $n\\ge 17$?\n\n$$a(n)=a(n-2)+a(n-4)+1.$$",
+          "title": "Ralf Stephan’s recurrence conjecture for the floor-square-root sequence OEIS A104863",
+          "value": "The conjecture asks whether an affine recurrence using the two preceding terms of the same parity can give the terms of the floor-square-root sequence from index $17$ onward."
+        },
+        "zh": {
+          "statement": "设 $a$ 为由以下递推定义的非负整数数列，下标从 $1$ 开始。\n\n$$a(1)=10,\\qquad a(2)=30,\\qquad a(n)=\\left\\lfloor\\sqrt{a(n-1)^2+a(n-2)^2}\\right\\rfloor\\quad(n\\ge 3).$$\n\n对每个整数 $n\\ge 17$，下列等式是否成立？\n\n$$a(n)=a(n-2)+a(n-4)+1.$$",
+          "title": "Ralf Stephan 关于 OEIS A104863 平方根取下整数列的递推猜想",
+          "value": "该猜想询问，从第 $17$ 项起，是否可用同奇偶性的前两项作仿射递推，以给出平方根取下整数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ralf Stephan"
+        ],
+        "locator": "OEIS A104863, FORMULA (%F), Ralf Stephan’s item dated November 15, 2010, first sentence. “For n>=17, a(n) = a(n-2) + a(n-4) + 1 (conjectured).” The sequence definition and indexing are in NAME and OFFSET.",
+        "path": "README.md",
+        "prior_credit": "Zak Seidov contributed the sequence in 2005. Ralf Stephan proposed the recurrence in 2010. The OEIS entry lists the relevant terms and labels the formula a conjecture. The TrureTuring contributors’ theorem D5.S0.Certificates.StephanFloorSqrtRecurrenceRefutation.result certifies the counterexample at $n=17$ and refutes the universal recurrence as printed.",
+        "revision": "841da1ac011001967de0d475ec2ebec589b957a6",
+        "sha256": "1463490228aba624715c944423c5382287d59d717c1bb86499848c7c77bf138b"
+      },
+      "state": "preparing",
+      "target_digest": "415ab5c82988341deaf2b809b757a436a38ff49c98a146bb681f12207f86fd31"
+    }
+  }
 }
