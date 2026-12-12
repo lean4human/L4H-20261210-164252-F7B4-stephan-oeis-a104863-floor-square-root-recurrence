@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a$ be the sequence of nonnegative integers indexed by positive integers and defined by the following recurrence.\n\n$$a(1)=10,\\qquad a(2)=30,\\qquad a(n)=\\left\\lfloor\\sqrt{a(n-1)^2+a(n-2)^2}\\right\\rfloor\\quad(n\\ge 3).$$",
+      "id": "sequence-definition",
+      "lean_fragment": "def oeisA104863 : ℕ → ℕ\n  | 0 => 0\n  | 1 => 10\n  | 2 => 30\n  | n + 3 => Nat.sqrt (oeisA104863 (n + 2) ^ 2 + oeisA104863 (n + 1) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The square root is nonnegative and the floor rounds down to an integer. The Lean sequence sets $a(0)=0$ to extend the definition to all natural indices. The defining recurrence starts at $n=3$, and every sequence index in the conjecture is at least $13$.",
+      "id": "index-domain-and-conventions",
+      "lean_fragment": "def oeisA104863 : ℕ → ℕ\n  | 0 => 0\n  | 1 => 10\n  | 2 => 30\n  | n + 3 => Nat.sqrt (oeisA104863 (n + 2) ^ 2 + oeisA104863 (n + 1) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following identity hold for every integer $n\\ge 17$?\n\n$$a(n)=a(n-2)+a(n-4)+1.$$",
+      "id": "stephan-universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 17 ≤ n → oeisA104863 n = oeisA104863 (n - 2) + oeisA104863 (n - 4) + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ffb283faae1838e22d2c4cce72d72767b3b6036d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target gives the initial values and floor square root recurrence on natural numbers and states the equality for every index from seventeen onward. The fixed TrureTuring theorem provides a separate formal refutation.",
+      "credit": "Zak Seidov contributed OEIS sequence A104863 in 2005. Ralf Stephan proposed the conjecture in his November 2010 comment. TrureTuring contributors certified the counterexample at the seventeenth term.",
+      "motivation": "The conjecture asks whether, from the seventeenth term onward, a recurrence with an additive constant of one gives each term from the two preceding terms with the same index parity.",
+      "statement": "Let $a$ be the sequence of nonnegative integers indexed by positive integers and defined by the following recurrence.\n\n$$a(1)=10,\\qquad a(2)=30,\\qquad a(n)=\\left\\lfloor\\sqrt{a(n-1)^2+a(n-2)^2}\\right\\rfloor\\quad(n\\ge 3).$$\n\nDoes the following identity hold for every integer $n\\ge 17$?\n\n$$a(n)=a(n-2)+a(n-4)+1.$$",
+      "title": "Ralf Stephan’s recurrence conjecture for the floor-square-root sequence OEIS A104863"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标给出自然数上的初值和平方根向下取整递推，陈述从第十七项开始对每个下标的加一等式。固定的 TrureTuring 定理给出该猜想的形式化否证。",
+      "credit": "Zak Seidov 于 2005 年贡献 OEIS 数列 A104863。Ralf Stephan 在 2010 年 11 月的评注中提出猜想。TrureTuring 贡献者形式化认证了第十七项的反例。",
+      "motivation": "该猜想询问，从第十七项起，是否能用下标与当前项同奇偶的前两项之和再加一，得到平方根向下取整数列的每一项。",
+      "statement": "设 $a$ 为由以下递推定义的非负整数数列，下标从 $1$ 开始。\n\n$$a(1)=10,\\qquad a(2)=30,\\qquad a(n)=\\left\\lfloor\\sqrt{a(n-1)^2+a(n-2)^2}\\right\\rfloor\\quad(n\\ge 3).$$\n\n对每个整数 $n\\ge 17$，下列等式是否成立？\n\n$$a(n)=a(n-2)+a(n-4)+1.$$",
+      "title": "Ralf Stephan 关于 OEIS A104863 平方根取下整数列的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164252-F7B4-stephan-oeis-a104863-floor-square-root-recurrence",
+  "review_scope": {
+    "boundary_cases": "The two seeds handle indices one and two. The first recursive term is at three. The conjecture first applies at seventeen and there it refers to the fifteenth and thirteenth terms.",
+    "correspondence": {
+      "conclusion": "Each covered term is asserted to equal the sum of the terms two and four positions earlier plus one. The proposition records the positive equality under its universal quantifier.",
+      "correspondence": "The successor branch at an index three greater than the pattern variable uses the two predecessor indices. The final declaration uses natural subtraction at indices where both subtractions are exact.",
+      "definitions": "The natural-number definition uses initial terms ten and thirty and floors the nonnegative square root of the sum of the preceding two squares. It assigns zero to index zero to define the function on every natural number.",
+      "hypotheses": "The defining recurrence applies from the third index onward. The proposed equality is tested at every integer index at least seventeen, which is equivalently a natural index with that bound.",
+      "reviewer": "site-review-AMJHzLsNJs7Rv4KG1Yh7A-ygPDnQEr1dbJguZ-gH5fU",
+      "scope": "The theorem target is Stephan’s entire plus-one conjecture. His two Fibonacci formulas are presented as conditional consequences in the second sentence of the same comment.",
+      "source_statement": "The first sentence of the November 15, 2010 FORMULA comment asks for the plus-one equality from the seventeenth term onward. The NAME and OFFSET sections specify the sequence."
+    },
+    "dependencies": "The target depends on Mathlib’s natural arithmetic and floor square root. The TrureTuring refutation is a separately cited result and its import appears in the proof file.",
+    "domains": "The original sequence uses positive integer indices and nonnegative integer terms. Lean makes the function total on natural indices and enforces the conjecture’s lower bound within the proposition.",
+    "nonvacuity": "The conjecture has admissible indices starting at seventeen. The sequence is specified by the two seeds and the subsequent recurrence, so evaluation at such an index is defined.",
+    "preparer": "site-publication-ffb283faae1838e22d2c4cce72d72767b3b6036d",
+    "reviewer": "site-review-AMJHzLsNJs7Rv4KG1Yh7A-ygPDnQEr1dbJguZ-gH5fU",
+    "source_sha256": "7f7516b7877c3a78847a68b0fead6100c3f9e3a562164b2fdd4da4c6f418100d",
+    "target_digest": "415ab5c82988341deaf2b809b757a436a38ff49c98a146bb681f12207f86fd31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ralf Stephan"
+    ],
+    "locator": "OEIS A104863, FORMULA, first sentence of Ralf Stephan’s November 15, 2010 comment. From the seventeenth term onward, he conjectures that each term is the sum of the terms two and four places earlier, plus one. NAME and OFFSET give the sequence definition and indexing.",
+    "path": "README.md",
+    "prior_credit": "Zak Seidov contributed the sequence in 2005. Ralf Stephan conjectured the recurrence in 2010. The OEIS entry records the sequence terms. The fixed TrureTuring theorem certifies a counterexample at the seventeenth term and refutes the universal recurrence.",
+    "revision": "ffb283faae1838e22d2c4cce72d72767b3b6036d",
+    "sha256": "7f7516b7877c3a78847a68b0fead6100c3f9e3a562164b2fdd4da4c6f418100d"
+  },
+  "source_digest": "7f7516b7877c3a78847a68b0fead6100c3f9e3a562164b2fdd4da4c6f418100d",
+  "sources": {
+    "README.md": {
+      "sha256": "7f7516b7877c3a78847a68b0fead6100c3f9e3a562164b2fdd4da4c6f418100d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The sequence in OEIS A104863, with zero at index zero. -/\ndef oeisA104863 : ℕ → ℕ\n  | 0 => 0\n  | 1 => 10\n  | 2 => 30\n  | n + 3 => Nat.sqrt (oeisA104863 (n + 2) ^ 2 + oeisA104863 (n + 1) ^ 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 17 ≤ n → oeisA104863 n = oeisA104863 (n - 2) + oeisA104863 (n - 4) + 1\n",
+    "state": "preparing",
+    "target_digest": "415ab5c82988341deaf2b809b757a436a38ff49c98a146bb681f12207f86fd31"
+  },
+  "target_id": "proposition"
+}
