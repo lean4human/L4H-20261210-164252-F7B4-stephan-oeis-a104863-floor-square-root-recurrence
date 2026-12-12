@@ -24,6 +24,30 @@
           "value": "该猜想询问，从平方根向下取整数列的第十七项起，每项是否等于下标与当前项同奇偶的前两项之和再加一。"
         }
       },
+      "review": {
+        "boundary_cases": "The two seeds handle indices one and two. The first recursive term is at three. The conjecture first applies at seventeen and there it refers to the fifteenth and thirteenth terms.",
+        "correspondence": {
+          "conclusion": "Each covered term is asserted to equal the sum of the terms two and four positions earlier plus one. The proposition records the positive equality under its universal quantifier.",
+          "correspondence": "The successor branch at an index three greater than the pattern variable uses the two predecessor indices. The final declaration uses natural subtraction at indices where both subtractions are exact.",
+          "definitions": "The natural-number definition uses initial terms ten and thirty and floors the nonnegative square root of the sum of the preceding two squares. It assigns zero to index zero to define the function on every natural number.",
+          "hypotheses": "The defining recurrence applies from the third index onward. The proposed equality is tested at every integer index at least seventeen, which is equivalently a natural index with that bound.",
+          "reviewer": "site-review-AMJHzLsNJs7Rv4KG1Yh7A-ygPDnQEr1dbJguZ-gH5fU",
+          "scope": "The theorem target is Stephan’s entire plus-one conjecture. His two Fibonacci formulas are presented as conditional consequences in the second sentence of the same comment.",
+          "source_statement": "The first sentence of the November 15, 2010 FORMULA comment asks for the plus-one equality from the seventeenth term onward. The NAME and OFFSET sections specify the sequence."
+        },
+        "dependencies": "The target depends on Mathlib’s natural arithmetic and floor square root. The TrureTuring refutation is a separately cited result and its import appears in the proof file.",
+        "domains": "The original sequence uses positive integer indices and nonnegative integer terms. Lean makes the function total on natural indices and enforces the conjecture’s lower bound within the proposition.",
+        "evidence": {
+          "audit_sha256": "7f7a93af8aa0f7270ff92903d91570186dfe97a9e9fec2acc1dce718309a6b2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e50d8557dfb852bb4bef6a43a5a050872c04d96c685d6b8852117d49e50a6c5"
+        },
+        "nonvacuity": "The conjecture has admissible indices starting at seventeen. The sequence is specified by the two seeds and the subsequent recurrence, so evaluation at such an index is defined.",
+        "preparer": "site-publication-ffb283faae1838e22d2c4cce72d72767b3b6036d",
+        "reviewer": "site-review-AMJHzLsNJs7Rv4KG1Yh7A-ygPDnQEr1dbJguZ-gH5fU",
+        "source_sha256": "7f7516b7877c3a78847a68b0fead6100c3f9e3a562164b2fdd4da4c6f418100d",
+        "target_digest": "415ab5c82988341deaf2b809b757a436a38ff49c98a146bb681f12207f86fd31"
+      },
       "source": {
         "authors": [
           "Ralf Stephan"
@@ -34,7 +58,7 @@
         "revision": "ffb283faae1838e22d2c4cce72d72767b3b6036d",
         "sha256": "7f7516b7877c3a78847a68b0fead6100c3f9e3a562164b2fdd4da4c6f418100d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "415ab5c82988341deaf2b809b757a436a38ff49c98a146bb681f12207f86fd31"
     }
   }
