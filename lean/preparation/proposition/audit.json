@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one gives ten and index two gives thirty. At index three the pattern variable is zero and the calls use indices two and one.",
+      "clause": "sequence-definition",
+      "conclusion": "The four branches specify exactly one natural number at each index. On positive indices the result is the floor of the nonnegative square root specified by the OEIS definition, with the same initial terms.",
+      "definitions": "The branches assign ten and thirty to the first two positive indices. The recursive branch takes the natural square root of the sum of the preceding two terms squared.",
+      "dependencies": "The definition uses Mathlib natural addition, squaring and natural square root together with the two explicit seed values.",
+      "hypotheses": "The formula specifies the recurrence from index three. At a pattern index three greater than the variable, the two recursive calls are at smaller positive indices.",
+      "nonvacuity": "The seed values and the calls at smaller indices determine the sequence on every positive index. The recurrence already applies at the third term.",
+      "quantifiers": "There is one fixed sequence defined at every natural index. The successor branch applies to every index from the third onward.",
+      "scope_and_credit": "Zak Seidov’s NAME and OFFSET sections supply the sequence data. The first sentence of Stephan’s FORMULA comment supplies the separate recurrence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the lower bound seventeen the earlier terms have indices fifteen and thirteen. At the first recursive index three the earlier terms have indices two and one.",
+      "clause": "index-domain-and-conventions",
+      "conclusion": "The defining recurrence is used from the third term. Within the conjecture the smallest referenced index is thirteen, so all terms are in the source domain and natural subtraction agrees with ordinary subtraction.",
+      "definitions": "The value zero at the zero index is the totalization used in Lean. Taking the natural square root implements the specified floor of the nonnegative square root.",
+      "dependencies": "The correspondence uses the natural floor square root and ordinary natural arithmetic with subtractions whose subtrahends are within the bounds.",
+      "hypotheses": "Every conjecture index is at least seventeen. Consequently the earlier term indices after subtracting two and four stay in the positive domain.",
+      "nonvacuity": "The index seventeen satisfies the stated bound, and all three terms in the proposed equation at that index have well-defined natural values.",
+      "quantifiers": "The sequence in the OEIS entry is indexed by the positive integers. Lean includes every natural index, and the conjecture quantifies over indices from seventeen onward.",
+      "scope_and_credit": "The start at one comes from OEIS OFFSET. The zero-index convention belongs to the Lean representation and leaves all positive terms as Seidov defined them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality is required starting at seventeen itself. Both of the earlier indices at that boundary lie in the range of the defining sequence.",
+      "clause": "stephan-universal-equality",
+      "conclusion": "The positive target states the equality with the additive constant one. Its negation is the direction of the separate fixed refutation.",
+      "definitions": "All occurrences use the sequence defined by the seeds and floor square root. The two right-hand indices are obtained by subtracting two and four.",
+      "dependencies": "The target uses the fixed sequence and natural arithmetic. Evaluating the seventeenth instance is sufficient for the separately recorded disproof.",
+      "hypotheses": "The hypothesis is only the index bound. It ensures the index is positive and prevents truncation of both subtractions in Lean.",
+      "nonvacuity": "The natural index seventeen satisfies the hypothesis. The fixed theorem uses that admissible instance to refute the complete universal equality.",
+      "quantifiers": "The source says “For” every index from seventeen onward, which is the universal quantifier over a natural index guarded by seventeen as the inclusive lower bound.",
+      "scope_and_credit": "This is the first sentence of Ralf Stephan’s November 15, 2010 FORMULA comment in full. The following conditional Fibonacci identities have their own distinct formulas and are outside this proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e50d8557dfb852bb4bef6a43a5a050872c04d96c685d6b8852117d49e50a6c5",
+  "repository": "lean4human/L4H-20261210-164252-F7B4-stephan-oeis-a104863-floor-square-root-recurrence",
+  "reviewer_operation": "site-review-AMJHzLsNJs7Rv4KG1Yh7A-ygPDnQEr1dbJguZ-gH5fU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived NAME and OFFSET sections give the initial data, indexing and floor square root rule. The first sentence of the FORMULA comment gives the full quantifier, the inclusive lower bound and both lags with the additive constant one. The subsequent Fibonacci identities begin with an explicit condition on the conjecture and are accounted for as its stated consequences. The frozen English and Chinese statements express the whole first sentence with the source sequence, and the Lean clauses cover the sequence, index conventions and equality.",
+  "source_digest": "7f7516b7877c3a78847a68b0fead6100c3f9e3a562164b2fdd4da4c6f418100d",
+  "target_id": "proposition"
+}
