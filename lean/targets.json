@@ -16,23 +16,23 @@
         "en": {
           "statement": "Let $a$ be the sequence of nonnegative integers indexed by positive integers and defined by the following recurrence.\n\n$$a(1)=10,\\qquad a(2)=30,\\qquad a(n)=\\left\\lfloor\\sqrt{a(n-1)^2+a(n-2)^2}\\right\\rfloor\\quad(n\\ge 3).$$\n\nDoes the following identity hold for every integer $n\\ge 17$?\n\n$$a(n)=a(n-2)+a(n-4)+1.$$",
           "title": "Ralf Stephan’s recurrence conjecture for the floor-square-root sequence OEIS A104863",
-          "value": "The conjecture asks whether an affine recurrence using the two preceding terms of the same parity can give the terms of the floor-square-root sequence from index $17$ onward."
+          "value": "The question asks whether each term of the floor-square-root sequence, from the seventeenth term onward, is the sum of the two preceding terms whose indices have the same parity as the current index, plus one."
         },
         "zh": {
           "statement": "设 $a$ 为由以下递推定义的非负整数数列，下标从 $1$ 开始。\n\n$$a(1)=10,\\qquad a(2)=30,\\qquad a(n)=\\left\\lfloor\\sqrt{a(n-1)^2+a(n-2)^2}\\right\\rfloor\\quad(n\\ge 3).$$\n\n对每个整数 $n\\ge 17$，下列等式是否成立？\n\n$$a(n)=a(n-2)+a(n-4)+1.$$",
           "title": "Ralf Stephan 关于 OEIS A104863 平方根取下整数列的递推猜想",
-          "value": "该猜想询问，从第 $17$ 项起，是否可用同奇偶性的前两项作仿射递推，以给出平方根取下整数列。"
+          "value": "该猜想询问，从平方根向下取整数列的第十七项起，每项是否等于下标与当前项同奇偶的前两项之和再加一。"
         }
       },
       "source": {
         "authors": [
           "Ralf Stephan"
         ],
-        "locator": "OEIS A104863, FORMULA (%F), Ralf Stephan’s item dated November 15, 2010, first sentence. “For n>=17, a(n) = a(n-2) + a(n-4) + 1 (conjectured).” The sequence definition and indexing are in NAME and OFFSET.",
+        "locator": "OEIS A104863, FORMULA, first sentence of Ralf Stephan’s November 15, 2010 comment. From the seventeenth term onward, he conjectures that each term is the sum of the terms two and four places earlier, plus one. NAME and OFFSET give the sequence definition and indexing.",
         "path": "README.md",
-        "prior_credit": "Zak Seidov contributed the sequence in 2005. Ralf Stephan proposed the recurrence in 2010. The OEIS entry lists the relevant terms and labels the formula a conjecture. The TrureTuring contributors’ theorem D5.S0.Certificates.StephanFloorSqrtRecurrenceRefutation.result certifies the counterexample at $n=17$ and refutes the universal recurrence as printed.",
-        "revision": "841da1ac011001967de0d475ec2ebec589b957a6",
-        "sha256": "1463490228aba624715c944423c5382287d59d717c1bb86499848c7c77bf138b"
+        "prior_credit": "Zak Seidov contributed the sequence in 2005. Ralf Stephan conjectured the recurrence in 2010. The OEIS entry records the sequence terms. The fixed TrureTuring theorem certifies a counterexample at the seventeenth term and refutes the universal recurrence.",
+        "revision": "ffb283faae1838e22d2c4cce72d72767b3b6036d",
+        "sha256": "7f7516b7877c3a78847a68b0fead6100c3f9e3a562164b2fdd4da4c6f418100d"
       },
       "state": "preparing",
       "target_digest": "415ab5c82988341deaf2b809b757a436a38ff49c98a146bb681f12207f86fd31"
